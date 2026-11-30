@@ -1630,7 +1630,7 @@ export const BLOG_ARTICLES: Record<string, BlogBlock[]> = {
     },
     {
       type: 'note',
-      text: "This is a strong candidate for a future interactive gratuity calculator built directly into the site — flagged for a later build pass, not part of this content update. In the meantime, [request a demo](/contact) to see how D3's HRMS handles this calculation automatically for a mixed Bahraini/expatriate workforce.",
+      text: "To see how D3's HRMS handles this calculation automatically for a mixed Bahraini/expatriate workforce, [request a demo](/contact).",
     },
   ],
 };

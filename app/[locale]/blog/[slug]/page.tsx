@@ -8,6 +8,8 @@ import { ArrowIcon } from '@/components/shared/Button';
 import { CTASection } from '@/components/home/CTASection';
 import { Link } from '@/i18n/navigation';
 import { pageCanonical, pageOpenGraph } from '@/lib/solution-seo';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { blogPostingGraph } from '@/lib/schema';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,6 +18,13 @@ export function generateStaticParams() {
 }
 
 const BLOG_RELATED_SOLUTIONS: Record<string, string[]> = {
+  'leave-entitlements-bahrain-private-sector': ['hr-payroll-software', 'time-attendance-system'],
+  'working-hours-ramadan-overtime-bahrain': ['time-attendance-system', 'time-attendance-enterprise', 'hr-payroll-software'],
+  'time-attendance-system-cost-bahrain': ['time-attendance-system', 'time-attendance-enterprise'],
+  'choosing-time-attendance-system-bahrain': ['time-attendance-system', 'time-attendance-enterprise', 'hr-payroll-software'],
+  'biometric-attendance-rollout-checklist-bahrain': ['time-attendance-system', 'time-attendance-enterprise'],
+  'queue-management-tender-checklist-bahrain': ['queue-management-system'],
+  'queue-management-kpis': ['queue-management-system'],
   'biometric-attendance-system-bahrain': ['time-attendance-system', 'time-attendance-enterprise', 'hr-payroll-software'],
   'hrms-payroll-software-bahrain-guide': ['hr-payroll-software', 'time-attendance-system'],
   'lmra-compliance-wps-payroll-bahrain': ['hr-payroll-software', 'time-attendance-system'],
@@ -104,7 +113,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) notFound();
 
@@ -115,8 +124,22 @@ export default async function BlogPostPage({ params }: Props) {
   const legacyParas = BLOG_FULL_CONTENT[slug] || (!richBlocks ? [post.excerpt] : null);
   const otherPosts = postsByNewest(BLOG_POSTS.filter((p) => p.slug !== slug)).slice(0, 6);
 
+  const articleMeta = getBlogArticle(slug)?.meta;
+  const reviewed = articleMeta?.last_reviewed && /^\d{4}-\d{2}-\d{2}$/.test(articleMeta.last_reviewed) ? articleMeta.last_reviewed : undefined;
+
   return (
     <>
+      <JsonLd
+        data={blogPostingGraph({
+          locale,
+          slug,
+          title: post.title,
+          description: articleMeta?.meta_description || post.excerpt,
+          publishedAt: post.publishedAt,
+          modifiedAt: reviewed,
+          tags: post.tags,
+        })}
+      />
       <section className="page-hero" style={{ padding: '80px 0', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border)' }}>
         <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(24px, 5vw, 80px)' }} className="section-container">
           <Link href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--muted)', textDecoration: 'none', fontWeight: 400, marginBottom: 24 }}>← Back to Blog</Link>

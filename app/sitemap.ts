@@ -13,9 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const page of staticPages) {
       routes.push({
         url: `${BASE_URL}/${locale}${page}`,
-        lastModified: new Date(),
-        changeFrequency: page === '' ? 'weekly' : 'monthly',
-        priority: page === '' ? 1.0 : 0.8,
       });
     }
   }
@@ -25,9 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       routes.push({
         url: `${BASE_URL}/${locale}/solutions/${sol.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.9,
       });
     }
   }
@@ -37,9 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       routes.push({
         url: `${BASE_URL}/${locale}/industries/${ind.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.8,
       });
     }
   }
@@ -49,9 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       routes.push({
         url: `${BASE_URL}/${locale}/case-studies/${cs.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.7,
       });
     }
   }
@@ -62,8 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       routes.push({
         url: `${BASE_URL}/${locale}/blog/${post.slug}`,
         lastModified: new Date(post.publishedAt),
-        changeFrequency: 'monthly',
-        priority: 0.6,
       });
     }
   }

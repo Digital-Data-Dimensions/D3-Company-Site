@@ -113,7 +113,7 @@ function HeroGrid() {
 
 /* ── COUNTER with IntersectionObserver ── */
 function useCounter(target: number, duration = 1800) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target); // real value in server HTML; animates from 0 on the client
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -124,6 +124,8 @@ function useCounter(target: number, duration = 1800) {
     function animate() {
       if (started.current) return;
       started.current = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setCount(0);
       let startTime: number | null = null;
       const step = (ts: number) => {
         if (!startTime) startTime = ts;
@@ -138,7 +140,7 @@ function useCounter(target: number, duration = 1800) {
     // Fire immediately if already visible (hero is above fold)
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight) {
-      const delay = setTimeout(animate, 400);
+      const delay = setTimeout(animate, 150);
       return () => clearTimeout(delay);
     }
 
@@ -157,7 +159,7 @@ function useCounter(target: number, duration = 1800) {
 const SLIDES = [
   {
     tag: 'Enterprise IT for the GCC',
-    headline: 'Complete Technology Solutions for GCC Enterprises',
+    headline: 'Enterprise IT Solutions in Bahrain and the GCC',
     sub: 'D3 (Digital Data Dimensions) delivers workforce management, queue systems, RFID tracking, digital signage and ERP, trusted by 500+ organisations across Bahrain and the Gulf.',
     link: { label: 'Explore Solutions', href: '/solutions/time-attendance-system' },
   },
@@ -187,9 +189,11 @@ export function HeroSection() {
   const t = useTranslations('hero');
   const [current, setCurrent] = useState(0);
   const [fading, setFading] = useState(false);
+  const [rotated, setRotated] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const goTo = useCallback((idx: number) => {
+    setRotated(true);
     setFading(true);
     setTimeout(() => {
       setCurrent(idx);
@@ -221,18 +225,18 @@ export function HeroSection() {
       <div className="container hs-inner" style={{ position: 'relative', zIndex: 1 }}>
 
         {/* Tag pill */}
-        <div className={`hs-tag${fading ? ' hs-fade-out' : ' hs-fade-in'}`} key={`tag-${current}`}>
+        <div className={`hs-tag${fading ? ' hs-fade-out' : rotated ? ' hs-fade-in' : ''}`} key={`tag-${current}`}>
           <span className="hs-tag-dot" aria-hidden="true" />
           {slide.tag}
         </div>
 
         {/* Headline */}
-        <h1 className={`hs-h1${fading ? ' hs-fade-out' : ' hs-fade-in'}`} key={`h1-${current}`}>
+        <h1 className={`hs-h1${fading ? ' hs-fade-out' : rotated ? ' hs-fade-in' : ''}`} key={`h1-${current}`}>
           {slide.headline}
         </h1>
 
         {/* Para */}
-        <p className={`hs-para${fading ? ' hs-fade-out' : ' hs-fade-in'}`} key={`para-${current}`}>
+        <p className={`hs-para${fading ? ' hs-fade-out' : rotated ? ' hs-fade-in' : ''}`} key={`para-${current}`}>
           {slide.sub}
         </p>
 

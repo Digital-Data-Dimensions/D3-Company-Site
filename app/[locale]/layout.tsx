@@ -27,10 +27,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  const title =
-    'Enterprise IT Solutions Bahrain & GCC | Time Attendance, HRMS, RFID | D3';
+  const title = 'Time Attendance, HRMS & IT Solutions in Bahrain | D3';
   const description =
-    'D3 delivers time attendance, HRMS payroll, queue management, RFID tracking and digital signage for 500+ organisations across Bahrain and the GCC. Built in Bahrain since 2010.';
+    'D3 Digital Data Dimensions: Bahrain IT company since 2010. TimeTech time attendance, HRMS payroll, queue management, RFID and digital signage for GCC firms.';
 
   return {
     metadataBase: new URL(BASE_URL),
@@ -55,12 +54,10 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}`,
-      languages: {
-        'en-BH': `${BASE_URL}/en`,
-        'ar-BH': `${BASE_URL}/ar`,
-        'x-default': `${BASE_URL}/en`,
-      },
     },
+    // The Arabic pages still render English copy, so keep them out of the index
+    // until they are truly translated. Then restore reciprocal hreflang pairs.
+    ...(locale === 'ar' ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

@@ -11,22 +11,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: {
-      absolute: 'Enterprise IT Solutions Bahrain & GCC | Time Attendance, HRMS, RFID | D3',
+      absolute: 'Time Attendance, HRMS & IT Solutions in Bahrain | D3',
     },
     description:
-      'D3 delivers time attendance, HRMS payroll, queue management, RFID tracking and digital signage for 500+ organisations across Bahrain and the GCC. Built in Bahrain since 2010.',
+      'D3 Digital Data Dimensions: Bahrain IT company since 2010. TimeTech time attendance, HRMS payroll, queue management, RFID and digital signage for GCC firms.',
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
-      languages: {
-        'en-BH': `${SITE_URL}/en`,
-        'ar-BH': `${SITE_URL}/ar`,
-        'x-default': `${SITE_URL}/en`,
-      },
     },
     openGraph: {
-      title: 'Enterprise IT Solutions Bahrain & GCC | Time Attendance, HRMS, RFID | D3',
+      title: 'Time Attendance, HRMS & IT Solutions in Bahrain | D3',
       description:
-        'D3 delivers time attendance, HRMS payroll, queue management, RFID tracking and digital signage for 500+ organisations across Bahrain and the GCC. Built in Bahrain since 2010.',
+        'D3 Digital Data Dimensions: Bahrain IT company since 2010. TimeTech time attendance, HRMS payroll, queue management, RFID and digital signage for GCC firms.',
       locale,
       type: 'website',
       url: `${SITE_URL}/${locale}`,

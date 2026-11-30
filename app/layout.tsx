@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat, Cairo } from 'next/font/google';
 import './globals.css';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { siteGraph } from '@/lib/schema';
+import { getLocale } from 'next-intl/server';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -27,11 +30,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dthree.co';
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Enterprise IT Solutions Bahrain & GCC | Time Attendance, HRMS, RFID | D3',
+    default: 'Time Attendance, HRMS & IT Solutions in Bahrain | D3',
     template: '%s | D3 Bahrain',
   },
   description:
-    'D3 Digital Data Dimensions (Dthree) is Bahrain\'s leading IT solutions company, delivering TimeTech time attendance systems, HRMS payroll software, queue management, RFID asset tracking, digital signage and ERP to 500+ enterprises across the GCC since 2010.',
+    'D3 Digital Data Dimensions: Bahrain IT company since 2010. TimeTech time attendance, HRMS payroll, queue management, RFID and digital signage for GCC firms.',
   keywords: [
     'D3',
     'D3 Bahrain',
@@ -66,7 +69,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: BASE_URL,
-    languages: { 'en-BH': `${BASE_URL}/en` },
   },
   icons: {
     icon: [{ url: '/images/logos/favicon.png', type: 'image/png' }],
@@ -75,48 +77,12 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Structured Data for the organisation
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'D3 Digital Data Dimensions',
-  alternateName: ['D3 Bahrain', 'Dthree', 'D3', 'Digital Data Dimensions'],
-  url: BASE_URL,
-  logo: `${BASE_URL}/d3logo.png`,
-  description:
-    'Bahrain-based IT solutions company providing TimeTech time attendance systems, HRMS payroll software, queue management, RFID asset tracking, digital signage and ERP to enterprises across the GCC since 2010.',
-  foundingDate: '2010',
-  areaServed: ['BH', 'AE', 'SA', 'KW', 'QA', 'OM'],
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: '+973-1333-3445',
-      contactType: 'sales',
-      areaServed: 'BH',
-      availableLanguage: ['English'],
-    },
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '22, Building 1033, Road 3925',
-    addressLocality: 'Umm Al Hassam',
-    addressRegion: 'Manama',
-    postalCode: '339',
-    addressCountry: 'BH',
-  },
-  sameAs: [
-    'https://time-tech.co/',
-  ],
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteGraph()} />
       </head>
       <body className={`${montserrat.variable} ${cairo.variable}`} suppressHydrationWarning>
         {children}

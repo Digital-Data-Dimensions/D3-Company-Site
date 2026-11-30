@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/seo/JsonLd';
+import { serviceGraph } from '@/lib/schema';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
@@ -622,7 +624,7 @@ export async function generateMetadata({ params }: Props) {
 const HERO_IMAGES = SOLUTION_VISUAL_IMAGES;
 
 export default async function SolutionPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const catalogSol = SOLUTIONS.find((s) => s.slug === slug);
   const detail = SOLUTION_DETAILS[slug];
 
@@ -650,6 +652,14 @@ export default async function SolutionPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={serviceGraph({
+          locale,
+          slug,
+          name: seo?.pageH1 ?? sol.title,
+          description: seo?.seoDescription ?? sol.desc,
+        })}
+      />
       {/* ── HERO — 2-column ── */}
       <section className="page-hero" style={{ padding: '80px 0 60px', background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(20px, 5vw, 80px)' }}>
