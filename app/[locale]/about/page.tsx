@@ -200,7 +200,7 @@ export default function AboutPage() {
               }}>
                 <Image
                   src="/images/about/d3-15-years-celebration.jpg"
-                  alt="The D3 team celebrating 15 years with a cake"
+                  alt="The D3 team at the company's 15th anniversary celebration"
                   fill
                   sizes="(max-width: 900px) 100vw, 50vw"
                   style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -210,7 +210,7 @@ export default function AboutPage() {
                   background: 'rgba(255,255,255,0.92)', color: '#1A1A2E',
                   fontSize: 13, fontWeight: 500, padding: '8px 14px', borderRadius: 100,
                 }}>
-                  Celebrating 15 years of D3
+                  D3&apos;s 15th anniversary celebration
                 </figcaption>
               </figure>
             </RevealOnScroll>

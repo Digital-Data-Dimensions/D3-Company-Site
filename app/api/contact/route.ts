@@ -214,7 +214,7 @@ export async function POST(req: NextRequest) {
             <div style="margin-top:32px;padding-top:24px;border-top:1px solid #E2E8F0">
               <p style="color:#8898AA;font-size:13px;margin:0">D3 — Digital Data Dimensions</p>
               <p style="color:#8898AA;font-size:13px;margin:4px 0">Manama, Kingdom of Bahrain</p>
-              <p style="color:#8898AA;font-size:13px;margin:4px 0"><a href="tel:+97317000000" style="color:#8898AA">+973 1700 0000</a> · <a href="mailto:info@dthree.co" style="color:#8898AA">info@dthree.co</a></p>
+              <p style="color:#8898AA;font-size:13px;margin:4px 0"><a href="tel:+97313333445" style="color:#8898AA">+973 1333 3445</a> · <a href="mailto:info@dthree.co" style="color:#8898AA">info@dthree.co</a></p>
             </div>
           </div>
         </div>
