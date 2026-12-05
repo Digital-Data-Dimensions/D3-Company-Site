@@ -55,7 +55,7 @@ const SOCIALS = [
   { label: 'YouTube', icon: <YouTubeIcon />, href: 'https://youtube.com/@d3digitaldatadimensions84?si=Nw8eJ6PjMN0NkiSJ' },
 ];
 
-export function Footer() {
+export function Footer({ landing = false }: { landing?: boolean }) {
   const t = useTranslations('footer');
 
   const solutions = [
@@ -83,12 +83,17 @@ export function Footer() {
     { icon: <MapPinIcon />, value: 'Umm Al Hassam, Bahrain' },
     { icon: <PhoneIcon />, value: '+973 1333 3445', href: 'tel:+97313333445' },
     { icon: <MailIcon />, value: 'info@dthree.co', href: 'mailto:info@dthree.co' },
-    { icon: <MapPinIcon />, value: 'Benalmádena, Málaga, España' },
-    { icon: <PhoneIcon />, value: '+34 695 581 613', href: 'tel:+34695581613' },
+    // Spanish office is kept off landing pages (Bahrain ad traffic)
+    ...(landing
+      ? []
+      : [
+          { icon: <MapPinIcon />, value: 'Benalmádena, Málaga, España' },
+          { icon: <PhoneIcon />, value: '+34 695 581 613', href: 'tel:+34695581613' },
+        ]),
   ];
 
   return (
-    <footer style={{ background: '#EEF1F8', borderTop: '1px solid #D8DFF0', padding: '64px 0 36px' }}>
+    <footer className={landing ? 'footer-landing' : undefined} style={{ background: '#EEF1F8', borderTop: '1px solid #D8DFF0', padding: '64px 0 36px' }}>
       <div className="footer-inner">
 
         {/* Top grid */}
@@ -188,6 +193,7 @@ export function Footer() {
       </div>
 
       <style>{`
+        @media (max-width: 767px) { .footer-landing { padding-bottom: 104px !important; } }
         .footer-inner {
           max-width: 1440px;
           margin: 0 auto;

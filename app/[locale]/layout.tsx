@@ -3,9 +3,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { FloatingActions } from '@/components/layout/FloatingActions';
+import { SiteHeader, SiteFooter } from '@/components/layout/SiteChrome';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { GTMScript } from '@/components/layout/GTMScript';
 import { GAScript } from '@/components/layout/GAScript';
@@ -83,14 +81,11 @@ export default async function LocaleLayout({
       <GAScript />
       <GTMScript gtmId={gtmId} />
       <ThemeProvider>
-        <div suppressHydrationWarning>
-          <Navbar />
-        </div>
+        <SiteHeader />
         <main id="main-content" style={{ paddingTop: 84 }}>
           <PageTransition>{children}</PageTransition>
         </main>
-        <Footer />
-        <FloatingActions />
+        <SiteFooter />
       </ThemeProvider>
     </NextIntlClientProvider>
   );

@@ -1,5 +1,7 @@
 import { JsonLd } from '@/components/seo/JsonLd';
-import { serviceGraph } from '@/lib/schema';
+import { serviceGraph, landingGraph } from '@/lib/schema';
+import { LANDING, LANDING_LOCALES } from '@/lib/landing';
+import { LandingHeroActions, LandingTrust, LandingContentBlock, LandingFaq, LandingCallbackSection } from '@/components/landing/LandingSections';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
@@ -22,7 +24,7 @@ import { Link } from '@/i18n/navigation';
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 /** Slugs with full page content but not listed on the homepage solutions grid */
-const EXTRA_SOLUTION_SLUGS = ['timetech-application'] as const;
+const EXTRA_SOLUTION_SLUGS = ['timetech-application', 'hr-payroll-enterprise'] as const;
 
 export function generateStaticParams() {
   return [
@@ -326,6 +328,23 @@ const SOLUTION_DETAILS: Record<string, {
       },
     ],
   },
+  'hr-payroll-enterprise': {
+    seoKeyword: 'Enterprise HRMS Bahrain',
+    tagline: 'TimeTech Enterprise HRMS and Payroll for Bahrain and the Gulf: multi-company, multi-currency, bi-lingual, with appraisal, recruitment, training and employee self-service.',
+    highlights: ['WPS-ready Payroll', 'Multi-Company', 'Appraisal & Recruitment', 'Training Module', 'Employee Self-Service', 'Document Control'],
+    features: [
+      { title: 'Multi-Company Payroll', desc: 'Multiple companies and currencies, with separate payroll and leave rules per entity.' },
+      { title: 'Payroll Module', desc: 'Monthly and multiple payrolls per month, salary structures using formulas, WPS salary transfer file formats, social insurance calculations, payroll comparison and approval workflow.' },
+      { title: 'Leave Management', desc: 'Leave templates per employee, carry forward, online requests with escalation and leave settlement.' },
+      { title: 'Employee Self-Service', desc: 'Employees apply for leave, view payslips, request overtime and submit excuse requests online.' },
+      { title: 'Appraisal Module', desc: 'KPI-based performance evaluation with self-evaluation, supervisor evaluation, grade reports and approval workflows.' },
+      { title: 'Recruitment Module', desc: 'Manpower planning, job profile creation, hiring manager assignment, interview board setup and a job vacancy web application.' },
+      { title: 'Training Module', desc: 'Training master, requisition and approval, employee assignment, automatic alerts and training reports.' },
+      { title: 'Personnel Module', desc: 'Employee master with document expiry reminders for Residence Permit, CPR, Passport and insurance, dependents and HR memos.' },
+    ],
+    industries: ['government', 'retail', 'healthcare'],
+    brochurePath: '/brochure/TA_HR_PAYROLL_V1.11.pdf',
+  },
   'timetech-application': {
     seoKeyword: 'TimeTech time attendance HRMS Bahrain GCC',
     tagline: 'TimeTech: a complete cloud workforce platform with attendance, HRMS, visitor management and mobile self-service, purpose-built for GCC enterprises.',
@@ -610,14 +629,33 @@ export async function generateMetadata({ params }: Props) {
   const fallbackTitle = sol?.title ?? detail?.tagline?.slice(0, 60) ?? 'Solution';
   const title = seo?.seoTitle ?? `${fallbackTitle} | D3 Bahrain`;
   const description = seo?.seoDescription ?? sol?.desc ?? detail?.tagline ?? '';
+  const landing = LANDING[slug];
+  const metaTitle = landing?.metaTitle ?? title;
+  const metaDescription = landing?.metaDescription ?? description;
+  const canonical = `${SITE_URL}/${locale}/solutions/${slug}`;
   return {
-    title: { absolute: title },
-    description,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     keywords: detail?.seoKeyword,
     alternates: {
-      canonical: `${SITE_URL}/${locale}/solutions/${slug}`,
+      canonical,
+      // hreflang scaffold: add 'ar' to LANDING_LOCALES (lib/landing.ts) once a real Arabic page exists.
+      ...(landing
+        ? {
+            languages: {
+              ...Object.fromEntries(LANDING_LOCALES.map((l) => [l, `${SITE_URL}/${l}/solutions/${slug}`])),
+              'x-default': `${SITE_URL}/en/solutions/${slug}`,
+            },
+          }
+        : {}),
     },
-    openGraph: pageOpenGraph({ locale, path: `/solutions/${slug}`, title, description }),
+    openGraph: pageOpenGraph({ locale, path: `/solutions/${slug}`, title: metaTitle, description: metaDescription }),
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: metaTitle,
+      description: metaDescription,
+      images: [`${SITE_URL}/og-image.png`],
+    },
   };
 }
 
@@ -640,6 +678,7 @@ export default async function SolutionPage({ params }: Props) {
   };
 
   const seo = SOLUTION_SEO[slug];
+  const landing = LANDING[slug];
   const heroImg = HERO_IMAGES[slug];
   const relatedIndustries = INDUSTRIES.filter((ind) => detail.industries.includes(ind.slug));
   const relatedSolutions = SOLUTIONS.filter((s) => s.slug !== slug).slice(0, 3);
@@ -653,12 +692,16 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <>
       <JsonLd
-        data={serviceGraph({
-          locale,
-          slug,
-          name: seo?.pageH1 ?? sol.title,
-          description: seo?.seoDescription ?? sol.desc,
-        })}
+        data={
+          landing
+            ? landingGraph({ locale, slug, name: landing.h1, description: landing.metaDescription, faqs: landing.faqs })
+            : serviceGraph({
+                locale,
+                slug,
+                name: seo?.pageH1 ?? sol.title,
+                description: seo?.seoDescription ?? sol.desc,
+              })
+        }
       />
       {/* ── HERO — 2-column ── */}
       <section className="page-hero" style={{ padding: '80px 0 60px', background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
@@ -668,11 +711,14 @@ export default async function SolutionPage({ params }: Props) {
             <div>
               <SectionEyebrow>Solution</SectionEyebrow>
               <h1 style={{ fontFamily: 'var(--font)', fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 400, letterSpacing: -1.5, lineHeight: 1.08, color: 'var(--heading)', marginBottom: 20 }}>
-                {seo?.pageH1 ?? sol.title}
+                {landing?.h1 ?? seo?.pageH1 ?? sol.title}
               </h1>
               <p style={{ fontSize: 17, color: 'var(--body)', lineHeight: 1.8, fontWeight: 400, marginBottom: 36 }}>
-                {detail.tagline}
+                {landing?.subheading ?? detail.tagline}
               </p>
+              {landing ? (
+                <LandingHeroActions slug={slug} />
+              ) : (
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Button href="/contact" variant="primary"><ArrowIcon />Request a Demo</Button>
                 <Button href="/contact" variant="ghost">Talk to us</Button>
@@ -696,6 +742,7 @@ export default async function SolutionPage({ params }: Props) {
                   </a>
                 )}
               </div>
+              )}
 
               {/* Hero image shown below CTA on mobile, hidden on desktop when sidebar shows it */}
               {heroImg && (
@@ -789,6 +836,9 @@ export default async function SolutionPage({ params }: Props) {
         </div>
       </section>
 
+      {landing && <LandingTrust slug={slug} />}
+      {landing && <LandingContentBlock slug={slug} />}
+
       {/* ── SEO KEYWORD SECTIONS ── */}
       {seo?.seoSections && seo.seoSections.length > 0 && (
         <section style={{ padding: '72px 0', background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
@@ -801,7 +851,7 @@ export default async function SolutionPage({ params }: Props) {
                 <p style={{ fontSize: 16, color: 'var(--body)', lineHeight: 1.8, margin: 0 }}>{sec.body}</p>
               </div>
             ))}
-            {(relatedBlogs.length > 0 || relatedSeoSolutions.length > 0) && (
+            {!landing && (relatedBlogs.length > 0 || relatedSeoSolutions.length > 0) && (
               <div style={{ marginTop: 8, paddingTop: 28, borderTop: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 12, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 14 }}>Related reading</div>
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -886,6 +936,7 @@ export default async function SolutionPage({ params }: Props) {
                 title={`${sol.title} demonstration`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
+                loading="lazy"
                 style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
               />
             </div>
@@ -952,7 +1003,11 @@ export default async function SolutionPage({ params }: Props) {
 
       {/* Case study panel removed — see /case-studies for real client projects */}
 
+      {landing && <LandingFaq slug={slug} />}
+      {landing && <LandingCallbackSection slug={slug} />}
+
       {/* ── RELATED SOLUTIONS ── */}
+      {!landing && (
       <section style={{ padding: '72px 0', background: 'var(--bg)', borderTop: '1px solid var(--border)' }}>
         <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(20px, 5vw, 80px)' }}>
           <SectionEyebrow>Also from D3</SectionEyebrow>
@@ -980,8 +1035,9 @@ export default async function SolutionPage({ params }: Props) {
           @media (max-width: 560px) { .related-grid { grid-template-columns: 1fr !important; } }
         `}</style>
       </section>
+      )}
 
-      <CTASection />
+      {!landing && <CTASection />}
     </>
   );
 }

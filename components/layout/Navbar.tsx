@@ -38,7 +38,7 @@ const TIMETECH_ITEMS = [
     group: 'HRMS',
     items: [
       { slug: 'hr-payroll-software', label: 'Standard', desc: 'Core payroll, leave & WPS export' },
-      { slug: 'hr-payroll-software', label: 'Enterprise', desc: 'Full HRMS, appraisal & recruitment' },
+      { slug: 'hr-payroll-enterprise', label: 'Enterprise', desc: 'Full HRMS, appraisal & recruitment' },
     ],
   },
   {

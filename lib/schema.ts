@@ -167,3 +167,49 @@ export function serviceGraph(opts: { locale: string; slug: string; name: string;
     ],
   };
 }
+
+/** Google Ads landing pages: Service + breadcrumb + LocalBusiness (Bahrain) + FAQPage. */
+export function landingGraph(opts: {
+  locale: string;
+  slug: string;
+  name: string;
+  description: string;
+  faqs: { q: string; a: string }[];
+}) {
+  const url = `${SITE_URL}/${opts.locale}/solutions/${opts.slug}`;
+  const base = serviceGraph(opts) as { '@context': string; '@graph': Record<string, unknown>[] };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...base['@graph'],
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${SITE_URL}/#localbusiness`,
+        name: 'D3 Digital Data Dimensions',
+        url: SITE_URL,
+        image: `${SITE_URL}/og-image.png`,
+        telephone: '+973-1333-3445',
+        email: 'info@dthree.co',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '22, Building 1033, Road 3925',
+          addressLocality: 'Umm Al Hassam',
+          addressRegion: 'Manama',
+          postalCode: '339',
+          addressCountry: 'BH',
+        },
+        areaServed: { '@type': 'Country', name: 'Bahrain' },
+        parentOrganization: { '@id': ORG_ID },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: opts.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+}

@@ -17,8 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Solution pages
-  for (const sol of SOLUTIONS) {
+  // Solution pages (plus detail-only pages that are not in the homepage grid)
+  for (const sol of [...SOLUTIONS, { slug: 'hr-payroll-enterprise' }]) {
     for (const locale of LOCALES) {
       routes.push({
         url: `${BASE_URL}/${locale}/solutions/${sol.slug}`,

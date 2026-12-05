@@ -7,6 +7,8 @@ interface ContactPayload {
   email?: unknown;
   phone?: unknown;
   message?: unknown;
+  /** Landing page that produced the lead (e.g. queue-management-system). */
+  source?: unknown;
   /** Honeypot: real users never fill this. */
   website?: unknown;
   /** Client timestamp (ms) of when the form was rendered. */
@@ -20,7 +22,7 @@ const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const RATE_LIMIT = 3; // submissions per window per IP
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
-const LIMITS = { name: 100, company: 150, email: 200, phone: 40, message: 3000 };
+const LIMITS = { name: 100, company: 150, email: 200, phone: 40, message: 3000, source: 80 };
 
 // Best-effort in-memory limiter (per server instance). Pair with Turnstile for real protection.
 const hits = new Map<string, number[]>();
@@ -141,10 +143,15 @@ export async function POST(req: NextRequest) {
     const email = str(body.email, LIMITS.email);
     const phone = str(body.phone, LIMITS.phone);
     const message = str(body.message, LIMITS.message);
+    const sourceRaw = str(body.source, LIMITS.source);
+    const source = sourceRaw && /^[a-z0-9-]+$/i.test(sourceRaw) ? sourceRaw : '';
+    // Callback leads (from landing pages) may omit email if they give a phone number.
+    const phoneOk = !!phone && /^[+\d][\d\s().-]{6,}$/.test(phone);
 
     if (
       name === null || company === null || email === null || phone === null || message === null ||
-      !name || !company || !email || !validateEmail(email)
+      !name || !company ||
+      (email ? !validateEmail(email) : !phoneOk)
     ) {
       return NextResponse.json({ error: 'Invalid form data' }, { status: 400 });
     }
@@ -182,14 +189,15 @@ export async function POST(req: NextRequest) {
     await transporter.sendMail({
       from: `"D3 Website" <${process.env.SMTP_USER}>`,
       to: salesEmail,
-      replyTo: email,
-      subject: `New Lead: ${oneLine(name)} — ${oneLine(company)}`,
+      ...(email ? { replyTo: email } : {}),
+      subject: `${source ? 'Callback request' : 'New Lead'}: ${oneLine(name)} — ${oneLine(company)}${source ? ` [${source}]` : ''}`,
       html: `
         <h2 style="color:#002147;font-family:Arial,sans-serif;">New Lead from D3 Website</h2>
         <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse;width:100%">
           <tr><td style="padding:8px 0;color:#8898AA;font-weight:600;width:120px">Name</td><td style="padding:8px 0;color:#3D3D5C">${safeName}</td></tr>
           <tr><td style="padding:8px 0;color:#8898AA;font-weight:600">Company</td><td style="padding:8px 0;color:#3D3D5C">${safeCompany}</td></tr>
-          <tr><td style="padding:8px 0;color:#8898AA;font-weight:600">Email</td><td style="padding:8px 0;color:#3D3D5C"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+          <tr><td style="padding:8px 0;color:#8898AA;font-weight:600">Email</td><td style="padding:8px 0;color:#3D3D5C">${email ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : 'Not provided'}</td></tr>
+          <tr><td style="padding:8px 0;color:#8898AA;font-weight:600">Source page</td><td style="padding:8px 0;color:#3D3D5C">${source ? escapeHtml(source) : 'contact page'}</td></tr>
           <tr><td style="padding:8px 0;color:#8898AA;font-weight:600">Phone</td><td style="padding:8px 0;color:#3D3D5C">${safePhone}</td></tr>
           <tr><td style="padding:8px 0;color:#8898AA;font-weight:600;vertical-align:top">Message</td><td style="padding:8px 0;color:#3D3D5C">${safeMessage}</td></tr>
         </table>
@@ -197,8 +205,8 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    // Auto-response to lead (only reached after all checks pass)
-    await transporter.sendMail({
+    // Auto-response to lead (only reached after all checks pass, and only if they gave an email)
+    if (email) await transporter.sendMail({
       from: `"D3 — Digital Data Dimensions" <${process.env.SMTP_USER}>`,
       to: email,
       subject: 'Thank you for contacting D3',
@@ -209,7 +217,7 @@ export async function POST(req: NextRequest) {
           </div>
           <div style="background:#F4F6FB;padding:32px;border-radius:0 0 8px 8px">
             <p style="color:#3D3D5C;font-size:16px">Dear ${safeName},</p>
-            <p style="color:#3D3D5C;font-size:15px;line-height:1.7">Thank you for reaching out to D3. We've received your enquiry and a member of our team will be in touch within 24 hours.</p>
+            <p style="color:#3D3D5C;font-size:15px;line-height:1.7">Thank you for reaching out to D3. We've received your enquiry and ${source ? 'our Bahrain team will contact you.' : 'a member of our team will be in touch within 24 hours.'}</p>
             <p style="color:#3D3D5C;font-size:15px;line-height:1.7">In the meantime, you can explore our solutions at <a href="https://dthree.co" style="color:#FF6B2B">dthree.co</a>.</p>
             <div style="margin-top:32px;padding-top:24px;border-top:1px solid #E2E8F0">
               <p style="color:#8898AA;font-size:13px;margin:0">D3 — Digital Data Dimensions</p>
