@@ -3,7 +3,7 @@ import { CASE_STUDIES } from '@/lib/data';
 import { LANDING, ORG_FACTS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/landing';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow';
 import { TrustLogosSection } from '@/components/home/TrustLogosSection';
-import { TrackedLink, PhoneIcon, WhatsAppIcon } from './TrackedLink';
+import { TrackedLink, PhoneIcon } from './TrackedLink';
 import { CallbackForm } from './CallbackForm';
 
 const wrap: React.CSSProperties = { maxWidth: 1440, margin: '0 auto', padding: '0 clamp(20px, 5vw, 80px)' };
@@ -26,9 +26,6 @@ export function LandingHeroActions({ slug }: { slug: string }) {
           Call our Bahrain team
           <small>{PHONE_DISPLAY}</small>
         </span>
-      </TrackedLink>
-      <TrackedLink href={WHATSAPP_URL} event="whatsapp_click" page={slug} location="hero" className="lp-btn lp-btn-secondary" ariaLabel="Chat with our Bahrain team on WhatsApp">
-        <WhatsAppIcon size={18} /> Chat on WhatsApp
       </TrackedLink>
       <TrackedLink href="#callback" event="demo_click" page={slug} location="hero" className="lp-btn lp-btn-secondary">
         Request a Demo
@@ -120,9 +117,6 @@ export function LandingCtaRow({ slug, location }: { slug: string; location: stri
         <PhoneIcon size={18} />
         <span>Call our Bahrain team<small>{PHONE_DISPLAY}</small></span>
       </TrackedLink>
-      <TrackedLink href={WHATSAPP_URL} event="whatsapp_click" page={slug} location={location} className="lp-btn lp-btn-secondary" ariaLabel="Chat with our Bahrain team on WhatsApp">
-        <WhatsAppIcon size={18} /> Chat on WhatsApp
-      </TrackedLink>
     </div>
   );
 }
@@ -187,7 +181,6 @@ export function LandingFaq({ slug }: { slug: string }) {
             </details>
           ))}
         </div>
-        <LandingCtaRow slug={slug} location="faq" />
       </div>
       <style>{`
         .lp-faq details { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-bottom: 10px; }
@@ -210,8 +203,12 @@ export function LandingCallbackSection({ slug }: { slug: string }) {
             <p style={{ fontSize: 16, color: 'var(--body)', lineHeight: 1.7, margin: 0 }}>
               The quickest way is to call. Or leave your details and we will call you back.
             </p>
-            <LandingCtaRow slug={slug} location="callback_section" />
-          </div>
+            <p style={{ margin: '20px 0 0', fontSize: 15, color: 'var(--body)' }}>
+              Call{' '}
+              <TrackedLink href={PHONE_TEL} event="call_click" page={slug} location="callback_section" style={{ color: 'var(--cta)', textDecoration: 'underline', textUnderlineOffset: 3 }} ariaLabel={`Call our Bahrain team on ${PHONE_DISPLAY}`}>{PHONE_DISPLAY}</TrackedLink>
+              {' '}or{' '}
+              <TrackedLink href={WHATSAPP_URL} event="whatsapp_click" page={slug} location="callback_section" style={{ color: 'var(--cta)', textDecoration: 'underline', textUnderlineOffset: 3 }} ariaLabel="Chat with our Bahrain team on WhatsApp">chat on WhatsApp</TrackedLink>.
+            </p>          </div>
           <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 16, padding: '28px 24px' }}>
             <CallbackForm source={slug} />
           </div>

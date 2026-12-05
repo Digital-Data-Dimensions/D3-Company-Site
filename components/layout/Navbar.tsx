@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
+import { isLandingPath, PHONE_DISPLAY, PHONE_TEL } from '@/lib/landing';
+import { trackEvent } from '@/components/layout/GTMScript';
 
 /* ── ICONS ── */
 const ClockSVG = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
@@ -85,6 +87,8 @@ type MenuKey = 'solutions' | 'industries' | 'company' | null;
 ───────────────────────────────────────────── */
 export function Navbar() {
   const pathname = usePathname();
+  const landing = isLandingPath(pathname);
+  const page = (pathname || '').split('/').filter(Boolean).pop() || 'landing';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
@@ -284,9 +288,27 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="d3-nav-actions">
-          <Link href="/contact" className="d3-cta-btn">Request Demo</Link>
+          {landing && (
+            <a
+              href={PHONE_TEL}
+              className="d3-nav-phone"
+              aria-label={`Call our Bahrain team on ${PHONE_DISPLAY}`}
+              onClick={() => trackEvent('call_click', { page_name: page, click_location: 'header' })}
+            >
+              {PHONE_DISPLAY}
+            </a>
+          )}
+          {landing ? (
+            <a href="#callback" className="d3-cta-btn" onClick={() => trackEvent('demo_click', { page_name: page, click_location: 'header' })}>Request Demo</a>
+          ) : (
+            <Link href="/contact" className="d3-cta-btn">Request Demo</Link>
+          )}
           {/* Mobile-only demo button shown before hamburger */}
-          <Link href="/contact" className="d3-cta-btn d3-cta-mobile">Request Demo</Link>
+          {landing ? (
+            <a href="#callback" className="d3-cta-btn d3-cta-mobile" onClick={() => trackEvent('demo_click', { page_name: page, click_location: 'header' })}>Request Demo</a>
+          ) : (
+            <Link href="/contact" className="d3-cta-btn d3-cta-mobile">Request Demo</Link>
+          )}
           <button
             className="d3-hamburger"
             onClick={() => setMobileOpen(true)}
@@ -522,6 +544,10 @@ export function Navbar() {
         }
 
         /* ── RIGHT ACTIONS ── */
+        .d3-nav-phone { color: var(--heading); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 10px; border-radius: 100px; white-space: nowrap; }
+        .d3-nav-phone:hover { color: var(--cta); }
+        .d3-nav-phone:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+        @media (max-width: 1100px) { .d3-nav-phone { display: none; } }
         .d3-nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
         .d3-cta-btn {
           background: transparent; color: var(--cta);
