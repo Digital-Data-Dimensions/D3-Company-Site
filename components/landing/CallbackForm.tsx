@@ -111,7 +111,7 @@ export function CallbackForm({ source }: { source: string }) {
 
       {status === 'error' && (
         <div role="alert" className="cb-err" style={{ padding: '10px 14px', background: 'rgba(239,68,68,0.1)', borderRadius: 8 }}>
-          Something went wrong. Please try again or call +973 1333 3445.
+          Something went wrong. Please try again or call +973 13333445.
         </div>
       )}
 

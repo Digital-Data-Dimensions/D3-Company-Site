@@ -6,7 +6,7 @@
  * and only claims already published on the site. Anything unconfirmed is a TODO comment.
  */
 
-export const PHONE_DISPLAY = '+973 1333 3445';
+export const PHONE_DISPLAY = '+973 13333445';
 export const PHONE_TEL = 'tel:+97313333445';
 
 /**
