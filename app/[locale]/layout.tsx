@@ -6,7 +6,6 @@ import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteHeader, SiteFooter } from '@/components/layout/SiteChrome';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { GTMScript } from '@/components/layout/GTMScript';
-import { GAScript } from '@/components/layout/GAScript';
 import { LocaleHtmlAttributes } from '@/components/layout/LocaleHtmlAttributes';
 import type { Metadata } from 'next';
 
@@ -78,7 +77,6 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <LocaleHtmlAttributes />
-      <GAScript />
       <GTMScript gtmId={gtmId} />
       <ThemeProvider>
         <SiteHeader />
