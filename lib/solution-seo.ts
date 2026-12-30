@@ -28,8 +28,34 @@ export const SOLUTION_SEO: Record<string, SolutionSeo> = {
         h2: 'Auto-Shift Detection',
         body: 'Auto-shift picking recognises which shift an employee is on and calculates regular hours, overtime and lateness without manual roster intervention.',
       },
+      {
+        h2: 'Fingerprint, Face or Card: Which to Choose',
+        body: 'Fingerprint terminals suit most offices. Face recognition helps where hands are often dirty, wet or gloved, or where you want a touch-free punch. Smart cards and PINs are a useful fallback for staff whose fingerprints do not read well. Many sites use more than one method, and TimeTech supports them on one integrated terminal where required.',
+      },
+      {
+        h2: 'Shift, Ramadan and Overtime Rules',
+        body: 'Attendance data is only as good as the rules behind it. Set your working hours, grace periods, flexi and special shifts, Ramadan hours and minimum overtime thresholds once. Overtime is separated by time and day and can go through an approval workflow before it reaches payroll, so disputes are settled against a written rule.',
+      },
+      {
+        h2: 'Reports and Alerts Your HR Team Uses',
+        body: 'See who is on duty, late or leaving early on a live dashboard. Email alerts flag absence, late entry, early exit and missing swipes to employees and department heads. Daily, weekly and monthly reports cover time cards, overtime and deductions.',
+      },
+      {
+        h2: 'A Bahrain Government Example',
+        body: 'For the Labour Market Regulatory Authority, D3 delivered a time and attendance system for 350 staff with 17 devices, with email notifications, Civil Service Bureau rules applied and historical data migrated to the new system.',
+      },
+      {
+        h2: 'What to Prepare Before You Ask for a Quote',
+        body: 'Have these ready: number of employees, number of sites and entrances, your shift patterns, how overtime is approved, which payroll system you use, and whether field staff need to punch away from the office. With these, we can recommend terminals and rules that fit, not a generic package.',
+      },
     ],
-    relatedBlogSlugs: ['biometric-attendance-system-bahrain'],
+    relatedBlogSlugs: [
+      'time-attendance-system-cost-bahrain',
+      'choosing-time-attendance-system-bahrain',
+      'biometric-attendance-rollout-checklist-bahrain',
+      'biometric-attendance-system-bahrain',
+      'working-hours-ramadan-overtime-bahrain',
+    ],
     relatedSolutionSlugs: ['time-attendance-enterprise'],
   },
   'time-attendance-enterprise': {

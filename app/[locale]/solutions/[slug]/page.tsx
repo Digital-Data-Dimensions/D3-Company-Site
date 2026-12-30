@@ -851,7 +851,7 @@ export default async function SolutionPage({ params }: Props) {
                 <p style={{ fontSize: 16, color: 'var(--body)', lineHeight: 1.8, margin: 0 }}>{sec.body}</p>
               </div>
             ))}
-            {!landing && (relatedBlogs.length > 0 || relatedSeoSolutions.length > 0) && (
+            {(!landing || slug === 'time-attendance-system') && (relatedBlogs.length > 0 || relatedSeoSolutions.length > 0) && (
               <div style={{ marginTop: 8, paddingTop: 28, borderTop: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 12, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 14 }}>Related reading</div>
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>

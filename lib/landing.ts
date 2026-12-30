@@ -121,7 +121,7 @@ export const LANDING: Record<string, LandingContent> = {
     h1: 'Time Attendance System in Bahrain',
     subheading: 'Fingerprint, face and card attendance with shift and overtime rules, installed and supported in Bahrain.',
     shortName: 'Time Attendance',
-    metaTitle: 'Time Attendance System Bahrain | Biometric | D3',
+    metaTitle: 'Time Attendance System Bahrain | Fingerprint & Face | D3',
     metaDescription:
       'Biometric time attendance system in Bahrain: fingerprint, face and card terminals, shift and overtime rules, payroll export. Call our Bahrain team.',
     blockTitle: 'What you get with TimeTech Time Attendance',
@@ -143,6 +143,9 @@ export const LANDING: Record<string, LandingContent> = {
       { q: 'Can it handle shifts and overtime?', a: 'Yes. Auto shift picking, flexi rules, Ramadan shifts, overtime segregation and approval workflows are included.' },
       { q: 'Does it connect to payroll?', a: 'Yes. Attendance exports to payroll, and works directly with TimeTech HRMS.' },
       { q: 'Can it cover multiple branches?', a: 'Yes. Multiple locations report into one system. See Enterprise for multi-company and multi-site setups.' },
+      { q: 'What if an employee\'s fingerprint does not read?', a: 'Use face recognition, a smart card or a PIN for that employee.' },
+      { q: 'Does it handle Ramadan working hours?', a: 'Yes. A Ramadan shift and other special shifts can be configured with their own rules.' },
+      { q: 'Who installs and supports the system?', a: 'Our Bahrain team installs the terminals, trains your staff and supports you locally.' },
       { q: 'How much does it cost?', a: COST_ANSWER },
     ],
     caseStudySlugs: ['labour-market-regulatory-authority', 'university-of-bahrain', 'ministry-of-islamic-affairs'],
