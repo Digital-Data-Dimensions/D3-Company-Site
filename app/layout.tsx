@@ -4,7 +4,7 @@ import './globals.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { siteGraph } from '@/lib/schema';
 import { getLocale } from 'next-intl/server';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -87,6 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className={`${montserrat.variable} ${cairo.variable}`} suppressHydrationWarning>
         {children}
+        <GoogleTagManager gtmId="GTM-KBZ3BXZS" />
         <GoogleAnalytics gaId="G-PMYN358QYQ" />
       </body>
     </html>
