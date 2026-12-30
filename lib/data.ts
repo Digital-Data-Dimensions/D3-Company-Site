@@ -349,6 +349,46 @@ export const TRUST_LOGOS: { name: string; logo: string }[] = [
 
 export const BLOG_POSTS = [
   {
+    slug: 'public-holidays-bahrain-2027',
+    title: 'Public Holidays in Bahrain 2027: Dates, Long Weekends and Payroll Notes',
+    seoTitle: 'Public Holidays in Bahrain 2027: Full List | D3',
+    excerpt: 'Bahrain public holidays 2027: full date list including the new 1 June holiday, expected Eid dates, long weekends and what HR should plan for.',
+    tags: ['Public Holidays', 'Bahrain 2027', 'HR Planning'],
+    publishedAt: '2026-12-30',
+  },
+  {
+    slug: 'indemnity-bahrain-expats-2027',
+    title: 'Indemnity in Bahrain 2027: How Expats Calculate and Claim It from SIO',
+    seoTitle: 'Indemnity in Bahrain 2027: Calculate & Claim | D3',
+    excerpt: 'Bahrain expat indemnity in 2027: SIO contribution rates, the calculation formula, how to claim online, documents, payment time and pre-2024 service.',
+    tags: ['Indemnity', 'SIO', 'Expats'],
+    publishedAt: '2026-12-30',
+  },
+  {
+    slug: 'lmra-work-permit-fees-2027',
+    title: 'LMRA Work Permit Fees in Bahrain 2027: New Rates from 1 January',
+    seoTitle: 'LMRA Work Permit Fees Bahrain 2027 | D3',
+    excerpt: 'LMRA work permit fees for 2027: BD 111 annual permit fee, BD 10 and BD 15 monthly fees, worked cost examples and the schedule to 2029.',
+    tags: ['LMRA', 'Work Permit', 'Bahrain 2027'],
+    publishedAt: '2026-12-30',
+  },
+  {
+    slug: 'resignation-letter-format-bahrain',
+    title: 'Resignation Letter Format in Bahrain 2027: 3 Samples and Notice Rules',
+    seoTitle: 'Resignation Letter Format Bahrain 2027 | D3',
+    excerpt: 'Resignation letter samples for Bahrain in 2027, with 30-day notice and probation rules under Labour Law 36 of 2012 and a final settlement checklist.',
+    tags: ['Resignation', 'Bahrain Labour Law', 'Templates'],
+    publishedAt: '2026-12-30',
+  },
+  {
+    slug: 'sio-contribution-rates-bahrain-2027',
+    title: 'SIO Bahrain 2027: New Contribution Rates and Employer Checklist',
+    seoTitle: 'SIO Bahrain 2027 Contribution Rates | D3',
+    excerpt: 'SIO Bahrain contribution rates for 2027: the employer share for Bahraini staff rises to 19%. Employee rates, expat contributions and a payroll checklist.',
+    tags: ['SIO', 'Payroll', 'Bahrain 2027'],
+    publishedAt: '2026-12-30',
+  },
+  {
     slug: 'leave-entitlements-bahrain-private-sector',
     title: 'Leave Entitlements in Bahrain: Annual, Sick, Maternity and Other Leave (2026)',
     seoTitle: 'Leave Entitlements in Bahrain | Annual, Sick, Maternity | D3',
